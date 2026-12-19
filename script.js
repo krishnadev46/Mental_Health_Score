@@ -2,7 +2,7 @@
   "use strict";
 
   // Change this to your deployed backend URL when you host the API (e.g. on Render).
-  const API_BASE = "http://127.0.0.1:8000";
+  const API_BASE = "https://mental-health-score-1-893v.onrender.com";
 
   const $ = (id) => document.getElementById(id);
   const form = $("predict-form"), submitBtn = $("submit-btn");
