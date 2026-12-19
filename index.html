@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mental Health Score Predictor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>How is your digital life affecting your mental health?</h1>
+  <p>Answer 12 quick questions and the model predicts your mental health score. It is an estimate, not a diagnosis.</p>
+</header>
+
+<main class="layout">
+  <form id="predict-form" class="card" novalidate>
+    <fieldset>
+      <legend>About you</legend>
+      <div class="grid g3">
+        <div class="field"><label for="age">Age</label>
+          <input type="number" id="age" name="age" min="10" max="100" step="1" placeholder="21">
+          <span class="err"></span></div>
+        <div class="field"><label for="gender">Gender</label>
+          <select id="gender" name="gender"><option value="">Select</option><option>Male</option><option>Female</option></select>
+          <span class="err"></span></div>
+        <div class="field"><label for="country">Country</label>
+          <input type="text" id="country" name="country" list="countries" placeholder="India" autocomplete="off">
+          <datalist id="countries"><option value="India"><option value="USA"><option value="Canada"><option value="Australia"><option value="UK"><option value="Germany"><option value="Mexico"><option value="Turkey"><option value="France"></datalist>
+          <span class="err"></span></div>
+        <div class="field span"><label for="academic_level">Academic level</label>
+          <select id="academic_level" name="academic_level"><option value="">Select</option><option>High School</option><option>Undergraduate</option><option>Graduate</option></select>
+          <span class="err"></span></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your phone habits</legend>
+      <div class="grid g2">
+        <div class="field"><label for="most_used_platform">Most used platform</label>
+          <select id="most_used_platform" name="most_used_platform"><option value="">Select</option>
+            <option>Facebook</option><option>Instagram</option><option>Snapchat</option><option>Twitter</option><option>YouTube</option><option>TikTok</option><option>LinkedIn</option><option>LINE</option><option>KakaoTalk</option><option>VKontakte</option><option>WhatsApp</option><option>WeChat</option></select>
+          <span class="err"></span></div>
+        <div class="field"><label for="purpose_of_use">Main purpose</label>
+          <select id="purpose_of_use" name="purpose_of_use"><option value="">Select</option><option>Networking</option><option>Education</option><option>Entertainment</option><option>News</option></select>
+          <span class="err"></span></div>
+        <div class="field"><label for="avg_daily_usage_hours">Screen time per day (hours)</label>
+          <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="0.1" placeholder="6.5">
+          <span class="hint">Between 0 and 24</span><span class="err"></span></div>
+        <div class="field"><label for="daily_unlocks">Phone unlocks per day</label>
+          <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" placeholder="80">
+          <span class="err"></span></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Daily routine</legend>
+      <div class="grid g3">
+        <div class="field"><label for="study_hours">Study (hours)</label>
+          <input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.1" placeholder="3">
+          <span class="err"></span></div>
+        <div class="field"><label for="physical_activity_hours">Exercise (hours)</label>
+          <input type="number" id="physical_activity_hours" name="physical_activity_hours" min="0" max="24" step="0.1" placeholder="1">
+          <span class="err"></span></div>
+        <div class="field"><label for="sleep_hours_per_night">Sleep (hours)</label>
+          <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="0.1" placeholder="7">
+          <span class="err"></span></div>
+        <div class="field span"><label id="stress-label">Stress level</label>
+          <div class="seg" id="stress_group" role="group" aria-labelledby="stress-label">
+            <button type="button" data-value="Low">Low</button>
+            <button type="button" data-value="Medium">Medium</button>
+            <button type="button" data-value="High">High</button>
+            <button type="button" data-value="Very High">Very high</button>
+          </div>
+          <input type="hidden" id="stress_level" name="stress_level">
+          <span class="err"></span></div>
+      </div>
+    </fieldset>
+
+    <button type="submit" id="submit-btn" class="primary">Predict my score</button>
+  </form>
+
+  <aside class="card result" aria-live="polite">
+    <div id="s-idle" class="state">
+      <svg viewBox="0 0 240 140" class="gauge"><path class="track" d="M 20 120 A 100 100 0 0 1 220 120"/></svg>
+      <p class="big">Your score appears here</p>
+      <p class="muted">Fill in the form and select Predict my score.</p>
+    </div>
+    <div id="s-loading" class="state" hidden>
+      <div class="spinner"></div>
+      <p class="big">Calculating…</p>
+      <p class="muted">The first request can take up to a minute if the server was asleep.</p>
+    </div>
+    <div id="s-result" class="state" hidden>
+      <svg viewBox="0 0 240 140" class="gauge">
+        <path class="track" d="M 20 120 A 100 100 0 0 1 220 120"/>
+        <path class="fill" id="gauge-fill" d="M 20 120 A 100 100 0 0 1 220 120"/>
+      </svg>
+      <p class="score"><span id="score-number">0</span><small>/ 10</small></p>
+      <p class="big" id="score-band"></p>
+      <p class="muted" id="score-context"></p>
+      <button type="button" class="ghost" id="reset-btn">Start again</button>
+    </div>
+    <div id="s-error" class="state" hidden>
+      <p class="big" id="error-label">Something went wrong</p>
+      <p class="muted" id="error-copy"></p>
+      <button type="button" class="ghost" id="retry-btn">Try again</button>
+    </div>
+  </aside>
+</main>
+
+<footer><p>For information only. This is not medical advice. If you are struggling, please talk to someone you trust.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
